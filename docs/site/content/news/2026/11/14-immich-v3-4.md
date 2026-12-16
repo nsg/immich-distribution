@@ -49,3 +49,13 @@ sudo snap set immich-distribution metrics-bind-address=127.0.0.1
 ```
 
 Only IPv4 addresses work for now. Metrics over IPv6, which worked up to v3.3, need an [upstream fix](https://github.com/immich-app/immich/pull/33488) that is not yet released.
+
+## Metrics over IPv6 in v3.4.3
+
+Immich v3.4.3 includes the upstream fix, so IPv6 addresses work again in `metrics-bind-address`. For example, to serve metrics on all interfaces, IPv6 included:
+
+```bash
+sudo snap set immich-distribution metrics-bind-address="::"
+```
+
+Immich now also logs `Failed to start metrics server` when it can't listen on the configured address. The default is still `0.0.0.0`, so you do not need to do anything.

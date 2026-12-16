@@ -45,8 +45,6 @@ sudo snap unset immich-distribution metrics-bind-address
 ```
 {% end %}
 
-The value is one IPv4 address of the server, without a port. Unlike the HAProxy bind keys, `*` does not work. The value is not validated: with an address Immich can't listen on, Immich runs as normal but without metrics, and logs no error.
-
-IPv6 addresses, including `::`, do not work in Immich v3.4.2. Every request is answered with `400 Bad Request` because of an [upstream bug](https://github.com/immich-app/immich/issues/33466) that is fixed but not yet released.
+The value is one IPv4 or IPv6 address of the server, without a port or brackets. Use `::` to listen on all IPv6 interfaces, which on most systems includes IPv4 as well. Unlike the HAProxy bind keys, `*` does not work. The value is not validated: with an address Immich can't listen on, Immich runs as normal but without metrics, and logs `Failed to start metrics server`.
 
 This key is specific to Immich Distribution. Upstream Immich serves metrics on the address in `IMMICH_HOST`, which the snap needs to keep on `127.0.0.1` as Immich runs behind HAProxy.
